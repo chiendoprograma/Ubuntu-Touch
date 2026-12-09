@@ -1,0 +1,30 @@
+diff --git a/arch/arm64/configs/zenfone3-perf_defconfig b/arch/arm64/configs/zenfone3-perf_defconfig
+index 2bac6eaf..a5c93aac 100644
+--- a/arch/arm64/configs/zenfone3-perf_defconfig
++++ b/arch/arm64/configs/zenfone3-perf_defconfig
+@@ -4517,3 +4517,25 @@ CONFIG_ARCH_HAS_SG_CHAIN=y
+ CONFIG_QMI_ENCDEC=y
+ # CONFIG_QMI_ENCDEC_DEBUG is not set
+ # CONFIG_STRICT_MEMORY_RWX is not set
++
++# --- Halium / Ubuntu Touch ---
++CONFIG_UTS_NS=y
++CONFIG_PID_NS=y
++CONFIG_USER_NS=y
++CONFIG_SYSVIPC=y
++CONFIG_IPC_NS=y
++CONFIG_POSIX_MQUEUE=y
++CONFIG_FHANDLE=y
++CONFIG_CGROUP_DEVICE=y
++CONFIG_MEMCG=y
++CONFIG_BLK_CGROUP=y
++CONFIG_DEVPTS_MULTIPLE_INSTANCES=y
++CONFIG_DEVTMPFS=y
++CONFIG_DEVTMPFS_MOUNT=y
++CONFIG_SECURITYFS=y
++CONFIG_SECURITY_APPARMOR=y
++CONFIG_VETH=y
++CONFIG_NETFILTER_XT_MATCH_OWNER=y
++CONFIG_NETFILTER_XT_MATCH_ADDRTYPE=y
++CONFIG_EXT4_FS_POSIX_ACL=y
++CONFIG_OVERLAY_FS=y
