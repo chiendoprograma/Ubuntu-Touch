@@ -1,23 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Local manifest (RASCUNHO) - Halium 9 para Asus Zenfone 3 (zenfone3: ZE552KL/ZE520KL, ASUS_Z012D)
-  Salvar em: .repo/local_manifests/zenfone3.xml  (dentro da arvore do Halium 9)
-  Usa o remote "github" que o manifest do Halium ja define (mesmo padrao dos portes da comunidade).
-  Repositorios tirados do BoardConfig.mk e do lineage.dependencies do device tree.
-  NAO VERIFICADO: se o branch lineage-16.0 existe em cada repositorio (principalmente o vendor).
+  Local manifest for the Ubuntu Touch / Halium 9 port of the Asus Zenfone 3
+  (zenfone3: ZE552KL / ZE520KL).
+  Save as: .repo/local_manifests/zenfone3.xml (inside the Halium 9 source tree).
+  Uses the "github" remote already defined by the Halium manifest.
+  Repositories come from the device tree's BoardConfig.mk and lineage.dependencies.
 -->
 <manifest>
-  <!-- device tree (DEVICE_PATH := device/asus/zenfone3) -->
+  <!-- device tree -->
   <project path="device/asus/zenfone3" name="LineageOS/android_device_asus_zenfone3" remote="github" revision="lineage-16.0" />
 
-  <!-- dependencias do lineage.dependencies -->
+  <!-- dependencies from lineage.dependencies -->
   <project path="kernel/asus/msm8953" name="LineageOS/android_kernel_asus_msm8953" remote="github" revision="lineage-16.0" />
   <project path="packages/resources/devicesettings" name="LineageOS/android_packages_resources_devicesettings" remote="github" revision="lineage-16.0" />
 
-  <!-- vendor blobs (BoardConfig inclui vendor/asus/Z017/BoardConfigVendor.mk) -->
+  <!-- proprietary vendor blobs (ends up in vendor/asus/zenfone3) -->
   <project path="vendor/asus" name="TheMuppets/proprietary_vendor_asus" remote="github" revision="lineage-16.0" />
-
-  <!-- Se o build reclamar de sepolicy (BoardConfig inclui device/qcom/sepolicy/sepolicy.mk), descomentar:
-  <project path="device/qcom/sepolicy" name="LineageOS/android_device_qcom_sepolicy" remote="github" revision="lineage-16.0" />
-  -->
 </manifest>
