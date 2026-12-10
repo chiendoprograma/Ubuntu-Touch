@@ -21,7 +21,7 @@ from the LineageOS 16.0 device tree.
 | `patches/kernel-msm8953-halium.patch` | Halium/Ubuntu Touch options added to `zenfone3-perf_defconfig` |
 | `halium-z012d.config` | The same kernel options as a mergeable fragment |
 | `check-kernel-config.sh` | Checks a kernel `.config` for the options Halium needs |
-| `fstab.halium-z012d.qcom` | Draft fstab (not used by the build yet, untested) |
+| `tools/fstab.halium-z012d.qcom` | Draft fstab (not used by the build yet, untested) |
 | `tools/` | Scripts to back up critical partitions (persist, modemst1/2, fsg, factory, ...) before flashing |
 
 Proprietary blobs, partition backups and built images are **not** included.
