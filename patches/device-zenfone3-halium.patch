@@ -1,15 +1,103 @@
 diff --git a/BoardConfig.mk b/BoardConfig.mk
-index 2a4ec30..cad0d6d 100644
+index 2a4ec30..d1a3cd0 100644
 --- a/BoardConfig.mk
 +++ b/BoardConfig.mk
-@@ -264,5 +264,9 @@ ifeq ($(HOST_OS),linux)
+@@ -209,9 +209,6 @@ TARGET_PROVIDES_QTI_TELEPHONY_JAR := true
+ TARGET_RIL_VARIANT := caf
+ TARGET_USES_OLD_MNC_FORMAT := true
+ 
+-PRODUCT_BOOT_JARS += \
+-    telephony-ext
+-
+ # Filesystem
+ TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+ 
+@@ -241,11 +238,11 @@ USE_DEVICE_SPECIFIC_GPS := true
+ 
+ # Wifi
+ BOARD_HAS_QCOM_WLAN := true
+-BOARD_WLAN_DEVICE := qcwcn
++# BOARD_WLAN_DEVICE := qcwcn
+ BOARD_HOSTAPD_DRIVER := NL80211
+-BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
++# BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
+ BOARD_WPA_SUPPLICANT_DRIVER := NL80211
+-BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
++# BOARD_WPA_SUPPLICANT_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
+ PRODUCT_VENDOR_MOVE_ENABLED := true
+ TARGET_PROVIDES_WCNSS_QMI  := true
+ TARGET_USES_QCOM_WCNSS_QMI := true
+@@ -264,5 +261,9 @@ ifeq ($(HOST_OS),linux)
  endif
  
  # inherit from the proprietary version
 --include vendor/asus/Z017/BoardConfigVendor.mk
 +-include vendor/asus/zenfone3/BoardConfigVendor.mk
- 
 +
+ 
 +# Halium 9
 +BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 +BOARD_KERNEL_CMDLINE += console=tty0
+diff --git a/device.mk b/device.mk
+index a628967..e13ed80 100644
+--- a/device.mk
++++ b/device.mk
+@@ -85,10 +85,6 @@ PRODUCT_PACKAGES += SSRestartDetector
+ PRODUCT_COPY_FILES += \
+     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
+ 
+-#Telephony
+-PRODUCT_PACKAGES += \
+-    telephony-ext
+-
+ # Audio
+ PRODUCT_PACKAGES += \
+     audiod \
+@@ -425,10 +421,6 @@ PRODUCT_PACKAGES += \
+     libcurl \
+     tcpdump
+ 
+-# Wi-Fi Display
+-PRODUCT_BOOT_JARS += \
+-    WfdCommon
+-
+ # Recovery
+ PRODUCT_PACKAGES += \
+     librecovery_updater_zenfone3
+diff --git a/lineage_zenfone3.mk b/lineage_zenfone3.mk
+index 96c832b..b77b9e0 100644
+--- a/lineage_zenfone3.mk
++++ b/lineage_zenfone3.mk
+@@ -17,7 +17,7 @@
+ 
+ # Inherit from those products. Most specific first.
+ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+-$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
++$(call inherit-product, $(SRC_TARGET_DIR)/product/halium.mk)
+ 
+ # Inherit from zenfone3 device
+ $(call inherit-product, device/asus/zenfone3/device.mk)
+@@ -26,7 +26,7 @@ $(call inherit-product, device/asus/zenfone3/device.mk)
+ $(call inherit-product-if-exists, vendor/asus/zenfone3/zenfone3-vendor.mk)
+ 
+ # Inherit some common LineageOS stuff.
+-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++#$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+ 
+ PRODUCT_NAME := lineage_zenfone3
+ PRODUCT_DEVICE := zenfone3
+diff --git a/sepolicy/file_contexts b/sepolicy/file_contexts
+index fc71f9a..bb76bd6 100644
+--- a/sepolicy/file_contexts
++++ b/sepolicy/file_contexts
+@@ -29,3 +29,10 @@
+ /dev/LaserSensor                                                      u:object_r:sensors_device:s0
+ /dev/lsensor                                                          u:object_r:sensors_device:s0
+ /dev/psensor                                                          u:object_r:sensors_device:s0
++/factory(/.*)?    u:object_r:factory_file:s0
++/ADF(/.*)?    u:object_r:factory_file:s0
++/asdf(/.*)?    u:object_r:factory_file:s0
++/APD(/.*)?    u:object_r:rootfs:s0
++
++/persdata(/.*)?    u:object_r:factory_file:s0
++/asusfw(/.*)?    u:object_r:factory_file:s0
